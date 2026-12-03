@@ -1,0 +1,741 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 10:03:15 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="OSCAR"
+  DTS:CreatorName="OSCAR\Oscar"
+  DTS:DTSID="{D72159C9-39E3-46E9-9DB1-2FC277EA4CAD}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="CasoBeneficioDetalle"
+  DTS:PackageType="5"
+  DTS:VersionBuild="19"
+  DTS:VersionGUID="{15B1FD0F-BC2D-4C6C-9D3A-E46A184C8619}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.PRUEBA_CASO]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{687A8A97-B555-4929-8234-EA25A33BF036}"
+      DTS:ObjectName="localhost.PRUEBA_CASO">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=PRUEBA_CASO;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{687A8A97-B555-4929-8234-EA25A33BF036}localhost.PRUEBA_CASO;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{10A63F7D-9E4E-4CD1-8A26-CDC49B9D532C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="cantidadRegistros">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C74AE1EF-B254-4176-9B85-0BDCF9770708}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="idLog">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A6A13A6B-C7C7-423D-A886-9EFCD66FE603}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[System::PackageName]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="nombreProceso">
+      <DTS:VariableValue
+        DTS:DataType="8">CasoBeneficioDetalle</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\CopiaDatos_Beneficio_BeneficioDetalle"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{BB1EE9A2-001B-430F-BAD9-5BA97459F870}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="CopiaDatos_Beneficio_BeneficioDetalle"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Beneficio"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[EVA].[Beneficio]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">EXEC EVA.SP_BENEFICIOS_DIA_DETALLE;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.PRUEBA_CASO]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.PRUEBA_CASO]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].ExternalColumns[ID]"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[ID]"
+                      name="ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[Beneficio]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].ExternalColumns[Beneficio]"
+                      length="64"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[Beneficio]"
+                      name="Beneficio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[dia]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].ExternalColumns[dia]"
+                      length="64"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[dia]"
+                      name="dia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[fechaCarga]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].ExternalColumns[fechaCarga]"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[fechaCarga]"
+                      name="fechaCarga"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].ExternalColumns[ID]"
+                      dataType="i4"
+                      name="ID" />
+                    <externalMetadataColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].ExternalColumns[Beneficio]"
+                      codePage="1252"
+                      dataType="str"
+                      length="64"
+                      name="Beneficio" />
+                    <externalMetadataColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].ExternalColumns[dia]"
+                      codePage="1252"
+                      dataType="str"
+                      length="64"
+                      name="dia" />
+                    <externalMetadataColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].ExternalColumns[fechaCarga]"
+                      dataType="dbTimeStamp"
+                      name="fechaCarga" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[ID]"
+                      dataType="i4"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[ID]"
+                      name="ID" />
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[Beneficio]"
+                      codePage="1252"
+                      dataType="str"
+                      length="64"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[Beneficio]"
+                      name="Beneficio" />
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[dia]"
+                      codePage="1252"
+                      dataType="str"
+                      length="64"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[dia]"
+                      name="dia" />
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[fechaCarga]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[fechaCarga]"
+                      name="fechaCarga" />
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="BeneficioDetalle"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[EVA].[BeneficioDetalle]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.PRUEBA_CASO]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.PRUEBA_CASO]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].Columns[ID]"
+                      cachedDataType="i4"
+                      cachedName="ID"
+                      externalMetadataColumnId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].ExternalColumns[ID]"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[ID]" />
+                    <inputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].Columns[Beneficio]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="64"
+                      cachedName="Beneficio"
+                      externalMetadataColumnId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].ExternalColumns[Beneficio]"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[Beneficio]" />
+                    <inputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].Columns[dia]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="64"
+                      cachedName="dia"
+                      externalMetadataColumnId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].ExternalColumns[dia]"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[dia]" />
+                    <inputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].Columns[fechaCarga]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="fechaCarga"
+                      externalMetadataColumnId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output].Columns[fechaCarga]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].ExternalColumns[ID]"
+                      dataType="i4"
+                      name="ID" />
+                    <externalMetadataColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].ExternalColumns[Beneficio]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="Beneficio" />
+                    <externalMetadataColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].ExternalColumns[dia]"
+                      codePage="1252"
+                      dataType="str"
+                      length="64"
+                      name="dia" />
+                    <externalMetadataColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      dataType="dbTimeStamp"
+                      name="FechaCarga" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Row Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="Row Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::cantidadRegistros</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Row Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Row Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Row Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\CopiaDatos_Beneficio_BeneficioDetalle.Paths[OLE DB Source Output]"
+              endId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Row Count.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\CopiaDatos_Beneficio_BeneficioDetalle.Paths[Row Count Output 1]"
+              endId="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\CopiaDatos_Beneficio_BeneficioDetalle\Row Count.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\RegistrarLogFin"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1460168E-0DE1-49AC-B483-6A3139293CC3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="RegistrarLogFin"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{687A8A97-B555-4929-8234-EA25A33BF036}"
+          SQLTask:SqlStatementSource="UPDATE dbo.ETL_LOGS&#xA;&#xA;SET&#xA;    fecha_fin = GETDATE(),&#xA;    cantidad_registros = ?,&#xA;    estado = 'OK',&#xA;    log = 'Proceso finalizado correctamente'&#xA;&#xA;WHERE id_log = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::cantidadRegistros"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::idLog"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\RegistroLogInicio"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{38D7597B-6D01-4DDD-A1C8-629566A75262}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="RegistroLogInicio"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{687A8A97-B555-4929-8234-EA25A33BF036}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.ETL_LOGS(&#xA;    nombre_proceso,&#xA;    fecha_inicio,&#xA;    estado,&#xA;    log&#xA;)&#xA;&#xA;VALUES (&#xA;    ?,&#xA;    GETDATE(),&#xA;    'RUNNING',&#xA;    'Proceso iniciado'&#xA;);&#xA;&#xA;&#xA;&#xA;SELECT CAST(SCOPE_IDENTITY() AS INT) AS id_log;&#xA;&#xA;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="id_log"
+            SQLTask:DtsVariableName="User::idLog" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::nombreProceso"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate tabla BeneficioDetalle"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{BBD1A45F-A7B0-41AD-905F-AEC18E1D1E4F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate tabla BeneficioDetalle"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{687A8A97-B555-4929-8234-EA25A33BF036}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE EVA.BeneficioDetalle;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{F77D30A0-D6E9-42DC-9D40-D71ED5F663E0}"
+      DTS:From="Package\RegistroLogInicio"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Truncate tabla BeneficioDetalle" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{7BAAFD77-EF74-4A3F-A949-92FF9194BB12}"
+      DTS:From="Package\CopiaDatos_Beneficio_BeneficioDetalle"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\RegistrarLogFin" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{F1B4EDFA-AC19-481E-A1AA-2EF6CC211400}"
+      DTS:From="Package\Truncate tabla BeneficioDetalle"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\CopiaDatos_Beneficio_BeneficioDetalle" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="274,42"
+          Id="Package\CopiaDatos_Beneficio_BeneficioDetalle"
+          TopLeft="478.5,220.5" />
+        <NodeLayout
+          Size="157,42"
+          Id="Package\RegistrarLogFin"
+          TopLeft="875,222" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\RegistroLogInicio"
+          TopLeft="14,215" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="752.5,242.25">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="122.5,0"
+              Start="0,0"
+              End="115,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="115,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Truncate tabla BeneficioDetalle"
+          TopLeft="224,215" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="178,236">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="46,0"
+              Start="0,0"
+              End="38.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="38.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="394,238.75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84.5,0"
+              Start="0,0"
+              End="77,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="77,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\CopiaDatos_Beneficio_BeneficioDetalle">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="133,42"
+          Id="Package\CopiaDatos_Beneficio_BeneficioDetalle\Row Count"
+          TopLeft="401,195" />
+        <NodeLayout
+          Size="124,42"
+          Id="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio"
+          TopLeft="96,192" />
+        <NodeLayout
+          Size="159,42"
+          Id="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle"
+          TopLeft="784,195" />
+        <EdgeLayout
+          Id="Package\CopiaDatos_Beneficio_BeneficioDetalle.Paths[Row Count Output 1]"
+          TopLeft="534,216">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="250,0"
+              Start="0,0"
+              End="242.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="242.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\CopiaDatos_Beneficio_BeneficioDetalle.Paths[OLE DB Source Output]"
+          TopLeft="220,214.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="181,0"
+              Start="0,0"
+              End="173.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="173.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\CopiaDatos_Beneficio_BeneficioDetalle\Beneficio">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\CopiaDatos_Beneficio_BeneficioDetalle\BeneficioDetalle">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
